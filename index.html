@@ -106,7 +106,7 @@
     .marquee-track {
       display: inline-block;
       padding-left: 100%;
-      animation: marqueeRun 28s linear infinite;
+      animation: marqueeRun 38s linear infinite;
     }
 
     .marquee-banner:hover .marquee-track {
@@ -933,7 +933,7 @@
     <!-- 1. SLIM TEAL MARQUEE BANNER -->
     <div class="marquee-banner">
       <div class="marquee-track">
-        U Zin Thu Ko Ko [HA-4] [ကျန်းမာရေးမှူး-၄] • မိခင်နှင့်ကလေး ကျန်းမာရေးစောင့်ရှောက်မှု မှတ်တမ်းများကို အင်တာနက်မလိုဘဲ လွယ်ကူစွာ စောင့်ရှောက်မှတ်တမ်းတင်နိုင်ရန် ဖန်တီးထားပါသည်။
+        ✨ U Zin Thu Ko Ko [HA-4] [ကျန်းမာရေးမှူး-၄] ဖန်တီးထားသော မိခင်နှင့်ကလေး ကျန်းမာရေး (MCH Care) အော့ဖ်လိုင်းအက်ပ် 🏥 &nbsp;&nbsp;|&nbsp;&nbsp; 📢 Data / Min / VPN နှင့် Japan TikTok Acc များအပါအဝင် Online Service အမျိုးမျိုးကို ဝယ်ယူရရှိနိုင်ပါသည် (Setting → App ဖန်တီးသူအား ဆက်သွယ်ရန် တွင် ဆက်သွယ်နိုင်ပါသည်) ✨
       </div>
     </div>
 
@@ -1562,12 +1562,6 @@
           </div>
         </div>
 
-        <!-- Reset Sample Data -->
-        <div class="card">
-          <h3 class="section-heading">♻️ စမ်းသပ်ဒေတာ ပြန်လည်စတင်ရန်</h3>
-          <p class="muted" style="margin-top:0;">နမူနာလူနာ (MCH-0001 - ဒေါ်အေးအေး) နှင့် ဆက်စပ်မှတ်တမ်းများကို မူလအတိုင်း ပြန်လည်ထည့်သွင်းပါမည်။</p>
-          <button type="button" class="btn btn-danger btn-block" onclick="confirmResetSampleData()">♻️ Reset Sample Data</button>
-        </div>
       </section>
     </main>
 
@@ -1988,69 +1982,31 @@
       SETTINGS: "mch_v3_settings"
     };
 
-    function getOffsetDate(days) {
-      const d = new Date();
-      d.setDate(d.getDate() + days);
-      return d.toISOString().split("T")[0];
+    function formatLocalYmd(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
     }
 
-    function buildSamplePatient() {
-      const lmpSample = getOffsetDate(-175); // 25 weeks pregnant
-      const eddSample = getOffsetDate(105);
-      const childDobSample = getOffsetDate(-135); // ~4.5 months old child
-      return {
-        id: "MCH-0001",
-        serial: "၀၀၁",
-        township: "ပွင့်ဖြူမြို့နယ်",
-        village: "ရွှေတောင်ရွာ",
-        address: "အမှတ် (၁၂)၊ ဗိုလ်ချုပ်လမ်း",
-        motherName: "ဒေါ်အေးအေး",
-        motherAge: "28",
-        nrc: "၈/ပဖန(နိုင်)၁၂၃၄၅၆",
-        education: "အထက်တန်း",
-        occupation: "တောင်သူ",
-        phone: "09-401234567",
-        husbandName: "ဦးကျော်မင်း",
-        husbandOcc: "တောင်သူ",
-        bloodGroup: "O+",
-        lmp: lmpSample,
-        edd: eddSample,
-        nextAppt: getOffsetDate(4),
-        gravida: "2",
-        para: "1",
-        abortion: "0",
-        living: "1",
-        prevPregnancies: [
-          { year: "2023", duration: "လစေ့ (၉ လ)", mode: "ရိုးရိုး", weight: "3.2", status: "ကျန်းမာ / အသက်ရှင်" }
-        ],
-        historyConditions: ["သွေးအားနည်း"],
-        labHiv: "မရှိ (-)",
-        labVdrl: "မရှိ (-)",
-        labHepB: "မရှိ (-)",
-        labHb: "10.8 g/dL",
-        labUrine: "ပုံမှန် (-)",
-        tt1: getOffsetDate(-90),
-        tt2: getOffsetDate(-55),
-        dewormDate: getOffsetDate(-40),
-        vitNotes: "သံဓာတ်/ဖောလစ် နေ့စဉ် ၁ ပြား ပေးပြီး",
-        ancVisits: [
-          { visitNum: 1, date: getOffsetDate(-85), weeks: 13, weight: 50.0, bp: "110/70", fh: "13", fhs: "148", edema: "မရှိ", meds: "သံဓာတ်/ဖောလစ်", nextAppt: getOffsetDate(-40) },
-          { visitNum: 2, date: getOffsetDate(-35), weeks: 20, weight: 53.5, bp: "118/76", fh: "20", fhs: "144", edema: "မရှိ", meds: "သံဓာတ်/ဖောလစ် + သန်ချဆေး", nextAppt: getOffsetDate(-5) },
-          { visitNum: 3, date: getOffsetDate(-3), weeks: 25, weight: 52.8, bp: "120/80", fh: "25", fhs: "142", edema: "မရှိ", meds: "သံဓာတ်/ဖောလစ်", nextAppt: getOffsetDate(4) }
-        ],
-        childName: "မောင်သီဟ",
-        childGender: "ယောက်ျားလေး",
-        childDob: childDobSample,
-        birthWeight: "3.1",
-        deliveryPlace: "ရိုးရိုးမွေး / ကျေးလက်ကျန်းမာရေးဌာန",
-        vaccinesDone: ["birth", "2m"],
-        childWeights: [
-          { month: 0, weight: 3.1, muac: "11.5", vitA: "မတိုက်ရသေး", deworm: "မတိုက်ရသေး" },
-          { month: 2, weight: 5.3, muac: "13.0", vitA: "မတိုက်ရသေး", deworm: "မတိုက်ရသေး" },
-          { month: 4, weight: 5.0, muac: "12.8", vitA: "မတိုက်ရသေး", deworm: "မတိုက်ရသေး" }
-        ],
-        updatedAt: new Date().toISOString()
-      };
+    function parseLocalYmd(ymd) {
+      const parts = String(ymd || "").split("-");
+      if (parts.length !== 3) return null;
+      const y = Number(parts[0]);
+      const m = Number(parts[1]) - 1;
+      const d = Number(parts[2]);
+      if (!y || isNaN(m) || isNaN(d)) return null;
+      const dt = new Date(y, m, d);
+      return isNaN(dt.getTime()) ? null : dt;
+    }
+
+    function addDaysLocal(baseDate, days) {
+      const dt = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate() + days);
+      return formatLocalYmd(dt);
+    }
+
+    function getOffsetDate(days) {
+      return addDaysLocal(new Date(), days);
     }
 
     let appState = {
@@ -2092,10 +2048,8 @@
     function initializeData() {
       const savedPatients = loadJSON(LS_KEYS.PATIENTS, null);
       if (savedPatients === null) {
-        appState.patients = [buildSamplePatient()];
-        appState.outbox = [
-          { id: "OBX-1", patientId: "MCH-0001", name: "ဒေါ်အေးအေး", time: new Date().toLocaleTimeString() }
-        ];
+        appState.patients = [];
+        appState.outbox = [];
         saveJSON(LS_KEYS.PATIENTS, appState.patients);
         saveJSON(LS_KEYS.OUTBOX, appState.outbox);
       } else {
@@ -2204,15 +2158,15 @@
 
         // 4. Maternal ANC Schedule, TT/Td, Deworming, Iron/B1 & Overdue EDD
         if (p.lmp) {
-          const lmpDate = new Date(p.lmp + "T00:00:00");
-          if (!isNaN(lmpDate.getTime())) {
-            const eddDate = p.edd ? new Date(p.edd + "T00:00:00") : new Date(lmpDate.getTime() + 280 * 86400000);
-            const eddStr = eddDate.toISOString().split("T")[0];
-            const overdueStr = new Date(eddDate.getTime() + 7 * 86400000).toISOString().split("T")[0];
-            const anc1 = new Date(lmpDate.getTime() + 112 * 86400000).toISOString().split("T")[0];
-            const anc2 = new Date(lmpDate.getTime() + 182 * 86400000).toISOString().split("T")[0];
-            const anc3 = new Date(lmpDate.getTime() + 224 * 86400000).toISOString().split("T")[0];
-            const anc4 = new Date(lmpDate.getTime() + 252 * 86400000).toISOString().split("T")[0];
+          const lmpDate = parseLocalYmd(p.lmp);
+          if (lmpDate) {
+            const eddDate = (p.edd && parseLocalYmd(p.edd)) || new Date(lmpDate.getFullYear(), lmpDate.getMonth(), lmpDate.getDate() + 280);
+            const eddStr = formatLocalYmd(eddDate);
+            const overdueStr = addDaysLocal(eddDate, 7);
+            const anc1 = addDaysLocal(lmpDate, 112);
+            const anc2 = addDaysLocal(lmpDate, 182);
+            const anc3 = addDaysLocal(lmpDate, 224);
+            const anc4 = addDaysLocal(lmpDate, 252);
 
             const isOverdue = todayStr > overdueStr;
             const nid = `anc-sched-${p.id}`;
@@ -2235,8 +2189,8 @@
 
         // 5. Child EPI Exact Vaccine Due Dates & Monthly Weighing
         if (p.childDob) {
-          const dob = new Date(p.childDob + "T00:00:00");
-          if (!isNaN(dob.getTime())) {
+          const dob = parseLocalYmd(p.childDob);
+          if (dob) {
             const doneSet = new Set(p.vaccinesDone || []);
             const doneList = EPI_STAGES.filter(s => doneSet.has(s.key));
             const remList = EPI_STAGES.filter(s => !doneSet.has(s.key));
@@ -2246,7 +2200,7 @@
 
             if (remList.length > 0) {
               const nextS = remList[0];
-              const dueDateStr = new Date(dob.getTime() + nextS.days * 86400000).toISOString().split("T")[0];
+              const dueDateStr = addDaysLocal(dob, nextS.days);
               isDueSoon = dueDateStr <= getOffsetDate(14);
               nextText = `နောက်တစ်ကြိမ်: ${nextS.label} (${nextS.detail}) — ထိုးရမည့်ရက်: ${dueDateStr}`;
             }
@@ -2384,51 +2338,105 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    let backGuardArmed = false;
+    let backExitTimer = null;
+
+    function armBackGuard() {
+      if (backGuardArmed) return;
+      try {
+        if (!history.state || !history.state.mchGuard) {
+          history.pushState({ mchGuard: true }, "");
+        }
+        backGuardArmed = true;
+      } catch (e) {}
+    }
+
+    function getExitToastEl() {
+      let el = document.getElementById("mch-exit-toast");
+      if (!el) {
+        el = document.createElement("div");
+        el.id = "mch-exit-toast";
+        el.textContent = "အက်ပ်မှထွက်ရန် Back ကို နောက်တစ်ခေါက် ထပ်နှိပ်ပါ";
+        document.body.appendChild(el);
+      }
+      return el;
+    }
+
+    function showExitBackToast() {
+      const toast = getExitToastEl();
+      toast.classList.add("show");
+      if (backExitTimer) clearTimeout(backExitTimer);
+      backExitTimer = setTimeout(() => {
+        toast.classList.remove("show");
+        backExitTimer = null;
+        armBackGuard();
+      }, 2200);
+    }
+
+    function hideExitBackToast() {
+      if (backExitTimer) {
+        clearTimeout(backExitTimer);
+        backExitTimer = null;
+      }
+      const toast = document.getElementById("mch-exit-toast");
+      if (toast) toast.classList.remove("show");
+    }
+
     function initBackProtection() {
-      history.replaceState({ mchGuard: true }, "");
-      history.pushState({ mchGuard: true }, "");
+      try {
+        history.replaceState({ mchRoot: true }, "");
+      } catch (e) {}
+      armBackGuard();
 
       window.addEventListener("popstate", () => {
-        history.pushState({ mchGuard: true }, "");
+        backGuardArmed = false;
         handleBackButton();
       });
+
+      document.addEventListener("click", () => {
+        if (backExitTimer) {
+          hideExitBackToast();
+          armBackGuard();
+        }
+      }, true);
     }
 
     function handleBackButton() {
-      // 1. Close modal if open
+      // 1. Close Ad Popup if open
+      const adPopup = document.getElementById("mch-ad-backdrop");
+      if (adPopup && adPopup.classList.contains("show")) {
+        const adClose = document.getElementById("mch-ad-popup-close");
+        if (adClose) adClose.click();
+        else adPopup.click();
+        armBackGuard();
+        return;
+      }
+      // 2. Close modal if open
       if (document.getElementById("modalBackdrop").classList.contains("open")) {
         closeModal();
+        armBackGuard();
         return;
       }
-      // 2. Close Notification Drawer if open
+      // 3. Close Notification Drawer if open
       if (document.getElementById("notiDrawer").classList.contains("open")) {
         closeNotiDrawer();
+        armBackGuard();
         return;
       }
-      // 3. If inside Patient Form
+      // 4. If inside Patient Form
       if (appState.currentTab === "records" && document.getElementById("recordsFormPanel").style.display === "block") {
         attemptClosePatientForm();
+        armBackGuard();
         return;
       }
-      // 4. If on another tab, return to Home
+      // 5. If on another tab, return to Home
       if (appState.currentTab !== "home") {
         switchTab("home");
+        armBackGuard();
         return;
       }
-      // 5. On Home tab -> Show clear Burmese Exit Confirmation Modal
-      openModal("🚪 အက်ပ်မှ ထွက်လိုပါသလား?", `
-        <p style="margin-top:0;">မိခင်နှင့်ကလေး ကျန်းမာရေး (MCH Care) အက်ပ်မှ ထွက်လိုပါသလား?</p>
-        <div class="grid-2">
-          <button type="button" class="btn btn-primary" onclick="closeModal()">မထွက်ပါ</button>
-          <button type="button" class="btn btn-danger" onclick="confirmAppExit()">ထွက်မည်</button>
-        </div>
-      `);
-    }
-
-    function confirmAppExit() {
-      closeModal();
-      showToast("အက်ပ်မှ ထွက်ရန် အတည်ပြုပြီးပါပြီ");
-      setTimeout(() => { try { window.close(); } catch (e) {} }, 350);
+      // 6. On Home tab -> Double-back toast (second press within 2.2s exits naturally)
+      showExitBackToast();
     }
 
     /* ==========================================================================
@@ -2472,10 +2480,9 @@
     function autoCalcFormEdd() {
       const lmpVal = document.getElementById("pLmp").value;
       if (!lmpVal) return;
-      const d = new Date(lmpVal + "T00:00:00");
-      if (!isNaN(d.getTime())) {
-        const edd = new Date(d.getTime() + 280 * 86400000);
-        document.getElementById("pEdd").value = edd.toISOString().split("T")[0];
+      const d = parseLocalYmd(lmpVal);
+      if (d) {
+        document.getElementById("pEdd").value = addDaysLocal(d, 280);
       }
     }
 
@@ -2724,7 +2731,7 @@
     /* Section 5: Myanmar EPI Auto-Tracker & Child Monthly Weights */
     function renderFormVaccines() {
       const dobStr = document.getElementById("pChildDob").value;
-      const dobDate = dobStr ? new Date(dobStr + "T00:00:00") : null;
+      const dobDate = dobStr ? parseLocalYmd(dobStr) : null;
       const doneSet = new Set(appState.draftVaccinesDone);
 
       const doneList = EPI_STAGES.filter(s => doneSet.has(s.key));
@@ -2738,8 +2745,8 @@
       document.getElementById("epiChecklistEl").innerHTML = EPI_STAGES.map(s => {
         const checked = doneSet.has(s.key);
         let dueHtml = "";
-        if (dobDate && !isNaN(dobDate.getTime())) {
-          const due = new Date(dobDate.getTime() + s.days * 86400000).toISOString().split("T")[0];
+        if (dobDate) {
+          const due = addDaysLocal(dobDate, s.days);
           dueHtml = `<div style="font-size:12px; color:${checked ? 'var(--success-text)' : 'var(--info-text)'};">📅 ထိုးရမည့်ရက်: <strong>${due}</strong></div>`;
         }
         return `
@@ -2860,7 +2867,11 @@
       }
 
       const editId = document.getElementById("pId").value;
-      const id = editId || ("MCH-" + String(appState.patients.length + 1).padStart(4, "0"));
+      const maxNum = appState.patients.reduce((mx, p) => {
+        const m = String(p.id || "").match(/(\d+)$/);
+        return m ? Math.max(mx, Number(m[1])) : mx;
+      }, 0);
+      const id = editId || ("MCH-" + String(maxNum + 1).padStart(4, "0"));
 
       const record = {
         id,
@@ -3021,10 +3032,14 @@
       const box = document.getElementById("eddResultBox");
       if (!lmpVal) { box.innerHTML = `<div class="muted">နောက်ဆုံးရာသီလာသည့် ပထမရက် (LMP) ကို ရွေးချယ်ပါ။</div>`; return; }
 
-      const lmp = new Date(lmpVal + "T00:00:00");
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const totalDays = Math.floor((today - lmp) / 86400000);
+      const lmp = parseLocalYmd(lmpVal);
+      if (!lmp) {
+        box.innerHTML = `<div class="muted">နောက်ဆုံးရာသီလာသည့် ပထမရက် (LMP) ကို ရွေးချယ်ပါ။</div>`;
+        return;
+      }
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const totalDays = Math.round((today - lmp) / 86400000);
 
       if (totalDays < 0) {
         box.innerHTML = `<strong style="color:var(--danger);">⚠️ ရာသီလာသည့်ရက်သည် ယနေ့ထက် စောရပါမည်။</strong>`;
@@ -3035,7 +3050,7 @@
       const remDays = totalDays % 7;
       const months = Math.floor(totalWeeks / 4);
       const monthWeeks = totalWeeks % 4;
-      const eddStr = new Date(lmp.getTime() + 280 * 86400000).toISOString().split("T")[0];
+      const eddStr = addDaysLocal(lmp, 280);
 
       let sizeDesc = "သန္ဓေတည်စ အဆင့် (0.2 cm အောက်)";
       if (totalWeeks >= 4) {
@@ -3582,30 +3597,6 @@
     function clearPinDigits() { appState.pinEntry = ""; updatePinDotsUI(); }
     function backspacePinDigit() { appState.pinEntry = appState.pinEntry.slice(0, -1); updatePinDotsUI(); }
 
-    function confirmResetSampleData() {
-      openModal("♻️ Reset Sample Data", `
-        <p style="margin-top:0;">လက်ရှိမှတ်တမ်းများကို ရှင်းလင်းပြီး မူလနမူနာလူနာ (MCH-0001 - ဒေါ်အေးအေး) ဖြင့် ပြန်လည်စတင်မည်လား?</p>
-        <div class="grid-2">
-          <button type="button" class="btn btn-outline" onclick="closeModal()">မလုပ်ပါ</button>
-          <button type="button" class="btn btn-danger" onclick="executeResetSampleData()">ပြန်စတင်မည်</button>
-        </div>
-      `);
-    }
-
-    function executeResetSampleData() {
-      appState.patients = [buildSamplePatient()];
-      appState.outbox = [{ id: "OBX-1", patientId: "MCH-0001", name: "ဒေါ်အေးအေး", time: new Date().toLocaleTimeString() }];
-      appState.notifications = [];
-      saveJSON(LS_KEYS.PATIENTS, appState.patients);
-      saveJSON(LS_KEYS.OUTBOX, appState.outbox);
-      saveJSON(LS_KEYS.NOTIS, []);
-      closeModal();
-      regenerateAllNotifications();
-      renderPatientList();
-      renderSettingsView();
-      showToast("♻️ နမူနာဒေတာ ပြန်လည်ထည့်သွင်းပြီးပါပြီ");
-    }
-
     /* ==========================================================================
        9. UTILITIES: MODAL, TOAST, NETWORK DOT & ESCAPE HTML
        ========================================================================== */
@@ -3649,8 +3640,7 @@
       initializeData();
       initBackProtection();
 
-      // Default sample LMP (25 weeks + 2 days ago) so EDD tool shows formatted output immediately
-      document.getElementById("eddLmpInput").value = getOffsetDate(-177);
+      document.getElementById("eddLmpInput").value = "";
       calculateEddTool();
 
       renderGuides();
@@ -3664,30 +3654,33 @@
       }
     });
   </script>
-  <!-- ===== MCH Care: Marquee + Setting ဆက်သွယ်ရန် + Auto Update စနစ် ===== -->
+  <!-- ===== MCH Care: Setting ဆက်သွယ်ရန် + Smart OTA Update + Smart Ad (Mode A & Version) + Auto Icon ===== -->
 <style>
-  .mch-marquee-bar {
-    width: 100%;
-    background: linear-gradient(90deg, #0f766e, #115e59);
+  /* Double-Back Exit Toast */
+  #mch-exit-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 84px;
+    transform: translateX(-50%) translateY(16px);
+    background: rgba(15, 23, 42, 0.92);
     color: #ffffff;
-    overflow: hidden;
-    white-space: nowrap;
-    padding: 7px 0;
+    padding: 10px 18px;
+    border-radius: 999px;
     font-size: 13px;
     font-weight: 600;
-    position: relative;
-    z-index: 1000;
-    box-sizing: border-box;
+    white-space: nowrap;
+    z-index: 99999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
   }
-  .mch-marquee-text {
-    display: inline-block;
-    padding-left: 100%;
-    animation: mchScrollSlow 40s linear infinite;
+  #mch-exit-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
   }
-  @keyframes mchScrollSlow {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-100%); }
-  }
+
+  /* Settings Contact & OTA Cards */
   .mch-setting-extra-card {
     background: #ffffff;
     border: 1px solid #e2e8f0;
@@ -3753,7 +3746,7 @@
     left: 12px;
     right: 12px;
     bottom: 76px;
-    z-index: 3000;
+    z-index: 99985;
     background: #0f172a;
     color: #ffffff;
     border-radius: 14px;
@@ -3776,199 +3769,8 @@
     white-space: nowrap;
     cursor: pointer;
   }
-</style>
 
-<script>
-(function () {
-  var REMOTE_URL = "https://raw.githubusercontent.com/zin427812621-hub/MCH-Care-/main/index.html";
-
-  function mountMarquee() {
-    if (document.getElementById("mch-top-marquee")) return;
-    var bar = document.createElement("div");
-    bar.id = "mch-top-marquee";
-    bar.className = "mch-marquee-bar";
-    bar.innerHTML =
-      '<span class="mch-marquee-text">' +
-      '✨ U Zin Thu Ko Ko [HA-4] [ကျန်းမာရေးမှူး-၄] ဖန်တီးထားသော မိခင်နှင့်ကလေး ကျန်းမာရေး (MCH Care) အော့ဖ်လိုင်းအက်ပ် 🏥 &nbsp;&nbsp;|&nbsp;&nbsp; ' +
-      '📢 Data / Min / VPN နှင့် Japan TikTok Acc များအပါအဝင် Online Service အမျိုးမျိုးကို ဝယ်ယူရရှိနိုင်ပါသည် (Setting → App ဖန်တီးသူအား ဆက်သွယ်ရန် တွင် ဆက်သွယ်နိုင်ပါသည်) ✨' +
-      '</span>';
-    document.body.insertBefore(bar, document.body.firstChild);
-
-    var header = document.querySelector("header, .app-header, .topbar");
-    if (header && getComputedStyle(header).position === "fixed") {
-      bar.style.position = "fixed";
-      bar.style.top = "0";
-      bar.style.left = "0";
-      header.style.top = bar.offsetHeight + "px";
-      document.body.style.paddingTop =
-        (parseInt(getComputedStyle(document.body).paddingTop || 0, 10) + bar.offsetHeight) + "px";
-    }
-  }
-
-  function findSettingsContainer() {
-    var direct = document.querySelector(
-      '#tab-settings, #settings, #settings-tab, #view-settings, #page-settings, #sec-settings, #panel-settings, [data-tab="settings"], [data-page="settings"], [data-view="settings"]'
-    );
-    if (direct) return direct;
-
-    var byId = document.querySelectorAll('[id*="setting" i]');
-    for (var i = 0; i < byId.length; i++) {
-      if (!/^(BUTTON|A|SPAN|LI|INPUT|LABEL)$/i.test(byId[i].tagName)) return byId[i];
-    }
-
-    var panels = document.querySelectorAll("section, .tab-content, .tab-pane, .view, .page, .screen, main > div");
-    for (var j = 0; j < panels.length; j++) {
-      var txt = panels[j].textContent || "";
-      if (txt.length < 5000 && (txt.indexOf("Outbox") !== -1 || txt.indexOf("အရန်သိမ်း") !== -1 || txt.indexOf("Backup") !== -1 || txt.indexOf("Reset Sample") !== -1)) {
-        return panels[j];
-      }
-    }
-    return null;
-  }
-
-  function mountSettingsCards() {
-    var box = findSettingsContainer();
-    if (!box || box.querySelector("#mch-dev-contact-card")) return;
-
-    var wrap = document.createElement("div");
-    wrap.id = "mch-dev-contact-card";
-    wrap.innerHTML =
-      '<div class="mch-setting-extra-card">' +
-        '<h3 class="mch-setting-extra-title">👨‍⚕️ App ဖန်တီးသူအား ဆက်သွယ်ရန်</h3>' +
-        '<p class="mch-setting-extra-sub">' +
-          '<strong>U Zin Thu Ko Ko [HA-4] (ကျန်းမာရေးမှူး-၄)</strong><br>' +
-          'အက်ပ်နှင့်ပတ်သက်၍ အကြံပြုလိုပါက (သို့) <strong>Data / Min / VPN နှင့် Japan TikTok Acc များ Online Service အမျိုးမျိုး</strong> ဝယ်ယူလိုပါက အောက်ပါချန်နယ်များမှ တိုက်ရိုက်ဆက်သွယ်နိုင်ပါသည်။' +
-        '</p>' +
-        '<div class="mch-contact-grid">' +
-          '<a class="mch-c-btn mch-c-call" href="tel:+959262025689">📞 ဖုန်းခေါ်ရန် (+959262025689)</a>' +
-          '<a class="mch-c-btn mch-c-viber" href="viber://chat?number=%2B959262025689" target="_blank" rel="noopener noreferrer">💜 Viber ဖြင့် ဆက်သွယ်ရန် (+959262025689)</a>' +
-          '<a class="mch-c-btn mch-c-tg" href="https://t.me/cursedhero" target="_blank" rel="noopener noreferrer">✈️ Telegram ဖြင့် ဆက်သွယ်ရန် (@cursedhero)</a>' +
-          '<a class="mch-c-btn mch-c-fb" href="https://www.facebook.com/share/1Lpk5T7swa/" target="_blank" rel="noopener noreferrer">🔵 Facebook ဖြင့် ဆက်သွယ်ရန်</a>' +
-          '<a class="mch-c-btn mch-c-mail" href="mailto:zin427812621@gmail.com?subject=MCH%20Care%20App">✉️ Email ပို့ရန် (zin427812621@gmail.com)</a>' +
-          '<button type="button" id="mchCopyPhoneBtn" class="mch-c-btn mch-c-copy">📋 ဖုန်းနံပါတ် ကူးယူရန်</button>' +
-        '</div>' +
-        '<div id="mchCopyPhoneToast" class="mch-mini-toast">✓ +959262025689 ကို ကူးယူပြီးပါပြီ</div>' +
-      '</div>' +
-      '<div class="mch-setting-extra-card">' +
-        '<h3 class="mch-setting-extra-title">🔄 အက်ပ် Auto Update စနစ်</h3>' +
-        '<p id="mchUpdateStatusText" class="mch-setting-extra-sub">အင်တာနက်ဖွင့်ထားချိန် ဗားရှင်းအသစ်ရှိပါက အလိုအလျောက် Update ဆွဲပေးပါမည် (လူနာမှတ်တမ်းများ မပျောက်ပါ)။</p>' +
-        '<button type="button" id="mchManualUpdateBtn" class="mch-c-btn mch-c-update">🔄 ဗားရှင်းအသစ် စစ်ဆေးရန်</button>' +
-      '</div>';
-
-    box.appendChild(wrap);
-
-    var copyBtn = document.getElementById("mchCopyPhoneBtn");
-    if (copyBtn) {
-      copyBtn.addEventListener("click", function () {
-        var ph = "+959262025689";
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(ph);
-        } else {
-          var t = document.createElement("textarea");
-          t.value = ph;
-          document.body.appendChild(t);
-          t.select();
-          document.execCommand("copy");
-          document.body.removeChild(t);
-        }
-        var toast = document.getElementById("mchCopyPhoneToast");
-        if (toast) {
-          toast.style.display = "block";
-          setTimeout(function () { toast.style.display = "none"; }, 2200);
-        }
-      });
-    }
-
-    var updBtn = document.getElementById("mchManualUpdateBtn");
-    if (updBtn) {
-      updBtn.addEventListener("click", function () {
-        checkForOtaUpdate(true);
-      });
-    }
-  }
-
-  function hashStr(s) {
-    var clean = String(s || "").replace(/\r\n/g, "\n").trim();
-    var h = 5381;
-    for (var i = 0; i < clean.length; i++) {
-      h = ((h << 5) + h) + clean.charCodeAt(i);
-      h = h & h;
-    }
-    return clean.length + "_" + h;
-  }
-
-  function showOtaBanner() {
-    if (document.getElementById("mchOtaBanner")) return;
-    var b = document.createElement("div");
-    b.id = "mchOtaBanner";
-    b.className = "mch-ota-banner";
-    b.innerHTML =
-      '<span>✨ ဗားရှင်းအသစ် Update ရရှိပါပြီ!</span>' +
-      '<div style="display:flex;gap:6px;align-items:center;">' +
-        '<button type="button" id="mchOtaApplyBtn" class="mch-ota-apply">🔄 အခုပြောင်းမည်</button>' +
-        '<button type="button" id="mchOtaCloseBtn" style="background:transparent;border:none;color:#94a3b8;font-size:16px;cursor:pointer;">✕</button>' +
-      '</div>';
-    document.body.appendChild(b);
-    document.getElementById("mchOtaApplyBtn").onclick = function () { location.reload(); };
-    document.getElementById("mchOtaCloseBtn").onclick = function () { b.remove(); };
-  }
-
-  function checkForOtaUpdate(isManual) {
-    var statusEl = document.getElementById("mchUpdateStatusText");
-    if (!navigator.onLine) {
-      if (isManual && statusEl) statusEl.textContent = "⚠️ အင်တာနက်ချိတ်ဆက်ထားခြင်း မရှိသေးပါ (Offline အသုံးပြုနိုင်ပါသည်)။";
-      return;
-    }
-    if (isManual && statusEl) statusEl.textContent = "⏳ ဗားရှင်းအသစ် စစ်ဆေးနေပါသည်...";
-
-    fetch(REMOTE_URL + "?t=" + Date.now(), { cache: "no-store" })
-      .then(function (res) {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.text();
-      })
-      .then(function (remoteHtml) {
-        if (!remoteHtml || remoteHtml.length < 2000 || remoteHtml.indexOf("</html>") === -1) {
-          throw new Error("Invalid HTML");
-        }
-        var currentHash = sessionStorage.getItem("mch_loaded_hash") || "";
-        var remoteHash = hashStr(remoteHtml);
-        if (currentHash && remoteHash !== currentHash) {
-          localStorage.setItem("mch_ota_html", remoteHtml);
-          if (statusEl) statusEl.textContent = "✅ ဗားရှင်းအသစ် ဒေါင်းလုဒ်ပြီးပါပြီ။ အောက်ပါခလုတ်မှ ပြန်ဖွင့်ပါ။";
-          showOtaBanner();
-        } else if (isManual && statusEl) {
-          statusEl.textContent = "✅ နောက်ဆုံးဗားရှင်း ဖြစ်နေပါပြီ။";
-        }
-      })
-      .catch(function () {
-        if (isManual && statusEl) statusEl.textContent = "⚠️ ဆာဗာသို့ ချိတ်ဆက်မရပါ (VPN သို့မဟုတ် အင်တာနက် စစ်ဆေးပေးပါ)။";
-      });
-  }
-
-  function initAll() {
-    mountMarquee();
-    mountSettingsCards();
-    setTimeout(function () { checkForOtaUpdate(false); }, 3000);
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initAll);
-  } else {
-    initAll();
-  }
-
-  document.addEventListener("click", function () {
-    setTimeout(mountSettingsCards, 80);
-  });
-
-  if (typeof MutationObserver !== "undefined") {
-    var obs = new MutationObserver(function () { mountSettingsCards(); });
-    obs.observe(document.documentElement, { childList: true, subtree: true });
-  }
-})();
-</script>
-  <!-- ===== MCH ONLINE AD SYSTEM START ===== -->
-<style>
+  /* Smart Online Ad System */
   #mch-ad-backdrop {
     position: fixed;
     inset: 0;
@@ -4058,7 +3860,7 @@
     box-shadow: 0 8px 22px rgba(15, 23, 42, 0.35);
     opacity: 0;
     transform: scale(0.6);
-    transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), bottom 0.25s ease;
     animation: mchAdFloat 3.4s ease-in-out infinite;
     will-change: transform;
   }
@@ -4105,15 +3907,236 @@
     0%, 100% { transform: translateY(0px); }
     50% { transform: translateY(-7px); }
   }
+
+  /* Auto-Update Brand Logo */
+  .brand-logo.has-custom-icon {
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: transparent !important;
+  }
+  .brand-logo.has-custom-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: inherit;
+  }
+
+  /* Fix Leftover OTA Wrapper Layout */
+  html, body {
+    display: block !important;
+    justify-content: normal !important;
+    align-items: normal !important;
+  }
 </style>
 
 <script>
+/* ===== 1. SETTINGS CONTACT CARDS & SMART INSTANT OTA UPDATE ===== */
+(function () {
+  var REMOTE_URL = "https://raw.githubusercontent.com/zin427812621-hub/MCH-Care-/main/index.html";
+  var lastOtaCheckTs = 0;
+  var otaInFlight = false;
+  var otaTimer = null;
+
+  function findSettingsContainer() {
+    var direct = document.querySelector('#view-settings, #tab-settings, #settings');
+    if (direct) return direct;
+    var panels = document.querySelectorAll("section, .tab-content, .tab-pane, main > div");
+    for (var j = 0; j < panels.length; j++) {
+      var txt = panels[j].textContent || "";
+      if (txt.length < 5000 && (txt.indexOf("Outbox") !== -1 || txt.indexOf("Backup") !== -1)) {
+        return panels[j];
+      }
+    }
+    return null;
+  }
+
+  function mountSettingsCards() {
+    var box = findSettingsContainer();
+    if (!box || box.querySelector("#mch-dev-contact-card")) return;
+
+    var wrap = document.createElement("div");
+    wrap.id = "mch-dev-contact-card";
+    wrap.innerHTML =
+      '<div class="mch-setting-extra-card">' +
+        '<h3 class="mch-setting-extra-title">👨‍⚕️ App ဖန်တီးသူအား ဆက်သွယ်ရန်</h3>' +
+        '<p class="mch-setting-extra-sub">' +
+          '<strong>U Zin Thu Ko Ko [HA-4] (ကျန်းမာရေးမှူး-၄)</strong><br>' +
+          'အက်ပ်နှင့်ပတ်သက်၍ အကြံပြုလိုပါက (သို့) <strong>Data / Min / VPN နှင့် Japan TikTok Acc များ Online Service အမျိုးမျိုး</strong> ဝယ်ယူလိုပါက အောက်ပါချန်နယ်များမှ တိုက်ရိုက်ဆက်သွယ်နိုင်ပါသည်။' +
+        '</p>' +
+        '<div class="mch-contact-grid">' +
+          '<a class="mch-c-btn mch-c-call" href="tel:+959262025689">📞 ဖုန်းခေါ်ရန် (+959262025689)</a>' +
+          '<a class="mch-c-btn mch-c-viber" href="viber://chat?number=%2B959262025689" target="_blank" rel="noopener noreferrer">💜 Viber ဖြင့် ဆက်သွယ်ရန် (+959262025689)</a>' +
+          '<a class="mch-c-btn mch-c-tg" href="https://t.me/cursedhero" target="_blank" rel="noopener noreferrer">✈️ Telegram ဖြင့် ဆက်သွယ်ရန် (@cursedhero)</a>' +
+          '<a class="mch-c-btn mch-c-fb" href="https://www.facebook.com/share/1Lpk5T7swa/" target="_blank" rel="noopener noreferrer">🔵 Facebook ဖြင့် ဆက်သွယ်ရန်</a>' +
+          '<a class="mch-c-btn mch-c-mail" href="mailto:zin427812621@gmail.com?subject=MCH%20Care%20App">✉️ Email ပို့ရန် (zin427812621@gmail.com)</a>' +
+          '<button type="button" id="mchCopyPhoneBtn" class="mch-c-btn mch-c-copy">📋 ဖုန်းနံပါတ် ကူးယူရန်</button>' +
+        '</div>' +
+        '<div id="mchCopyPhoneToast" class="mch-mini-toast">✓ +959262025689 ကို ကူးယူပြီးပါပြီ</div>' +
+      '</div>' +
+      '<div class="mch-setting-extra-card">' +
+        '<h3 class="mch-setting-extra-title">🔄 အက်ပ် Auto Update စနစ်</h3>' +
+        '<p id="mchUpdateStatusText" class="mch-setting-extra-sub">အင်တာနက်ဖွင့်ထားချိန် ဗားရှင်းအသစ်ရှိပါက အလိုအလျောက် Update ဆွဲပေးပါမည် (လူနာမှတ်တမ်းများ မပျောက်ပါ)။</p>' +
+        '<button type="button" id="mchManualUpdateBtn" class="mch-c-btn mch-c-update">🔄 ဗားရှင်းအသစ် စစ်ဆေးရန်</button>' +
+      '</div>';
+
+    box.appendChild(wrap);
+
+    var copyBtn = document.getElementById("mchCopyPhoneBtn");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        var ph = "+959262025689";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(ph);
+        } else {
+          var t = document.createElement("textarea");
+          t.value = ph;
+          document.body.appendChild(t);
+          t.select();
+          document.execCommand("copy");
+          document.body.removeChild(t);
+        }
+        var toast = document.getElementById("mchCopyPhoneToast");
+        if (toast) {
+          toast.style.display = "block";
+          setTimeout(function () { toast.style.display = "none"; }, 2200);
+        }
+      });
+    }
+
+    var updBtn = document.getElementById("mchManualUpdateBtn");
+    if (updBtn) {
+      updBtn.addEventListener("click", function () {
+        checkForOtaUpdate(true);
+      });
+    }
+  }
+
+  function hashStr(s) {
+    var clean = String(s || "").replace(/\r\n/g, "\n").trim();
+    var h = 5381;
+    for (var i = 0; i < clean.length; i++) {
+      h = ((h << 5) + h) + clean.charCodeAt(i);
+      h = h & h;
+    }
+    return clean.length + "_" + h;
+  }
+
+  function adjustMiniCardForBanner() {
+    var mini = document.getElementById("mch-ad-mini");
+    var banner = document.getElementById("mchOtaBanner");
+    if (mini) {
+      mini.style.bottom = banner ? "144px" : "84px";
+    }
+  }
+
+  function showOtaBanner() {
+    if (document.getElementById("mchOtaBanner")) {
+      adjustMiniCardForBanner();
+      return;
+    }
+    var b = document.createElement("div");
+    b.id = "mchOtaBanner";
+    b.className = "mch-ota-banner";
+    b.innerHTML =
+      '<span>✨ ဗားရှင်းအသစ် Update ရရှိပါပြီ!</span>' +
+      '<div style="display:flex;gap:6px;align-items:center;">' +
+        '<button type="button" id="mchOtaApplyBtn" class="mch-ota-apply">🔄 အခုပြောင်းမည်</button>' +
+        '<button type="button" id="mchOtaCloseBtn" style="background:transparent;border:none;color:#94a3b8;font-size:16px;cursor:pointer;">✕</button>' +
+      '</div>';
+    document.body.appendChild(b);
+    adjustMiniCardForBanner();
+    document.getElementById("mchOtaApplyBtn").onclick = function () { location.reload(); };
+    document.getElementById("mchOtaCloseBtn").onclick = function () {
+      b.remove();
+      adjustMiniCardForBanner();
+    };
+  }
+
+  function checkForOtaUpdate(isManual) {
+    var statusEl = document.getElementById("mchUpdateStatusText");
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      if (isManual && statusEl) statusEl.textContent = "⚠️ အင်တာနက်ချိတ်ဆက်ထားခြင်း မရှိသေးပါ (Offline အသုံးပြုနိုင်ပါသည်)။";
+      return;
+    }
+    if (otaInFlight) return;
+    if (!isManual && (Date.now() - lastOtaCheckTs) < 20000) return;
+
+    otaInFlight = true;
+    if (isManual && statusEl) statusEl.textContent = "⏳ ဗားရှင်းအသစ် စစ်ဆေးနေပါသည်...";
+
+    fetch(REMOTE_URL + "?t=" + Date.now(), { cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.text();
+      })
+      .then(function (remoteHtml) {
+        if (!remoteHtml || remoteHtml.length < 2000 || remoteHtml.indexOf("</html>") === -1) {
+          throw new Error("Invalid HTML");
+        }
+        lastOtaCheckTs = Date.now();
+        var currentHash = sessionStorage.getItem("mch_loaded_hash") || "";
+        var remoteHash = hashStr(remoteHtml);
+        if (currentHash && remoteHash !== currentHash) {
+          localStorage.setItem("mch_ota_html", remoteHtml);
+          if (statusEl) statusEl.textContent = "✅ ဗားရှင်းအသစ် ဒေါင်းလုဒ်ပြီးပါပြီ။ အောက်ပါခလုတ်မှ ပြန်ဖွင့်ပါ။";
+          showOtaBanner();
+        } else if (isManual && statusEl) {
+          statusEl.textContent = "✅ နောက်ဆုံးဗားရှင်း ဖြစ်နေပါပြီ။";
+        }
+      })
+      .catch(function () {
+        if (isManual && statusEl) statusEl.textContent = "⚠️ ဆာဗာသို့ ချိတ်ဆက်မရပါ (VPN သို့မဟုတ် အင်တာနက် စစ်ဆေးပေးပါ)။";
+      })
+      .finally(function () {
+        otaInFlight = false;
+      });
+  }
+
+  function scheduleOtaCheck(delayMs) {
+    if (otaTimer) clearTimeout(otaTimer);
+    otaTimer = setTimeout(function () {
+      checkForOtaUpdate(false);
+    }, delayMs);
+  }
+
+  function initSettingsAndOta() {
+    mountSettingsCards();
+    scheduleOtaCheck(2200);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initSettingsAndOta);
+  } else {
+    initSettingsAndOta();
+  }
+
+  window.addEventListener("online", function () {
+    scheduleOtaCheck(1600);
+  });
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") {
+      scheduleOtaCheck(1600);
+    }
+  });
+})();
+</script>
+
+<script>
+/* ===== 2. SMART ONLINE AD SYSTEM (MODE A + INSTANT NEW VERSION + RESUME/ONLINE) ===== */
 (function () {
   var ADS_CONFIG_URL = "https://raw.githubusercontent.com/zin427812621-hub/MCH-Care-/main/ads.json";
   var LAST_POPUP_KEY = "mch_ad_last_popup_ts";
+  var SEEN_VERSION_KEY = "mch_ad_seen_version";
   var MINI_SIZE = 62;
   var MINI_RIGHT = 14;
   var MINI_BOTTOM = 84;
+
+  var dismissedInSession = false;
+  var lastFetchTs = 0;
+  var isFetching = false;
+  var adCheckTimer = null;
 
   function openViber(url) {
     if (!url) return;
@@ -4122,10 +4145,22 @@
     } catch (e) {}
   }
 
+  function getMiniBottom() {
+    return document.getElementById("mchOtaBanner") ? 144 : MINI_BOTTOM;
+  }
+
+  function removeExistingAdUI() {
+    var oldBackdrop = document.getElementById("mch-ad-backdrop");
+    if (oldBackdrop && oldBackdrop.parentNode) oldBackdrop.parentNode.removeChild(oldBackdrop);
+    var oldMini = document.getElementById("mch-ad-mini");
+    if (oldMini && oldMini.parentNode) oldMini.parentNode.removeChild(oldMini);
+  }
+
   function createMiniCard(posterSrc, cfg, immediate) {
     if (document.getElementById("mch-ad-mini")) return;
     var mini = document.createElement("div");
     mini.id = "mch-ad-mini";
+    mini.style.bottom = getMiniBottom() + "px";
     mini.setAttribute("aria-label", cfg.title || "Promo");
 
     var img = document.createElement("img");
@@ -4144,6 +4179,7 @@
     closeBtn.addEventListener("click", function (e) {
       e.stopPropagation();
       e.preventDefault();
+      dismissedInSession = true;
       mini.classList.add("hiding");
       setTimeout(function () {
         if (mini.parentNode) mini.parentNode.removeChild(mini);
@@ -4166,10 +4202,13 @@
     }
   }
 
-  function showPopup(posterSrc, cfg) {
-    if (document.getElementById("mch-ad-backdrop")) return;
+  function showPopup(posterSrc, cfg, adVer) {
+    removeExistingAdUI();
+    dismissedInSession = false;
+
     try {
       localStorage.setItem(LAST_POPUP_KEY, String(Date.now()));
+      if (adVer) localStorage.setItem(SEEN_VERSION_KEY, adVer);
     } catch (e) {}
 
     var backdrop = document.createElement("div");
@@ -4197,9 +4236,10 @@
       if (isClosing) return;
       isClosing = true;
 
+      var targetBottom = getMiniBottom();
       var rect = wrap.getBoundingClientRect();
       var targetCenterX = window.innerWidth - MINI_RIGHT - (MINI_SIZE / 2);
-      var targetCenterY = window.innerHeight - MINI_BOTTOM - (MINI_SIZE / 2);
+      var targetCenterY = window.innerHeight - targetBottom - (MINI_SIZE / 2);
       var currentCenterX = rect.left + (rect.width / 2);
       var currentCenterY = rect.top + (rect.height / 2);
       var dx = targetCenterX - currentCenterX;
@@ -4240,8 +4280,19 @@
     });
   }
 
-  function initOnlineAd() {
+  function getAdVersion(cfg) {
+    if (cfg && cfg.version !== undefined && cfg.version !== null && String(cfg.version).trim() !== "") {
+      return "v:" + String(cfg.version).trim();
+    }
+    return "u:" + String((cfg && cfg.posterUrl) || "");
+  }
+
+  function checkOnlineAd(trigger) {
     if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+    if (isFetching) return;
+    if (trigger !== "init" && (Date.now() - lastFetchTs) < 15000) return;
+
+    isFetching = true;
 
     fetch(ADS_CONFIG_URL + "?t=" + Date.now(), { cache: "no-store" })
       .then(function (res) {
@@ -4249,45 +4300,171 @@
         return res.json();
       })
       .then(function (cfg) {
+        lastFetchTs = Date.now();
         if (!cfg || cfg.enabled !== true || !cfg.posterUrl) return;
+
+        var adVer = getAdVersion(cfg);
+        var seenVer = "";
+        var lastTs = 0;
+        try {
+          seenVer = localStorage.getItem(SEEN_VERSION_KEY) || "";
+          lastTs = Number(localStorage.getItem(LAST_POPUP_KEY) || "0");
+        } catch (e) {}
+
+        var hours = Number(cfg.intervalHours);
+        if (!hours || hours < 0) hours = 4;
+        var intervalMs = hours * 60 * 60 * 1000;
+
+        var isNewVersion = Boolean(adVer && adVer !== seenVer);
+        var intervalElapsed = !lastTs || (Date.now() - lastTs) >= intervalMs;
+
+        var hasPopup = Boolean(document.getElementById("mch-ad-backdrop"));
+        var hasMini = Boolean(document.getElementById("mch-ad-mini"));
+
+        // Determine action cleanly per Mode A + Instant New Version rules
+        var action = "none";
+        if (isNewVersion) {
+          action = "popup";
+        } else if (hasPopup) {
+          action = "none";
+        } else if (intervalElapsed) {
+          if (trigger === "init" || trigger === "resume" || (trigger === "online" && !dismissedInSession)) {
+            action = "popup";
+          }
+        } else {
+          if (!hasMini && !dismissedInSession) {
+            action = "mini";
+          }
+        }
+
+        if (action === "none") return;
 
         var posterSrc = cfg.posterUrl + (cfg.posterUrl.indexOf("?") === -1 ? "?t=" : "&t=") + Date.now();
         var preload = new Image();
         preload.onload = function () {
-          var hours = Number(cfg.intervalHours);
-          if (!hours || hours < 0) hours = 4;
-          var intervalMs = hours * 60 * 60 * 1000;
-
-          var lastTs = 0;
-          try {
-            lastTs = Number(localStorage.getItem(LAST_POPUP_KEY) || "0");
-          } catch (e) {}
-
-          var shouldPopup = !lastTs || (Date.now() - lastTs) >= intervalMs;
-          if (shouldPopup) {
-            showPopup(posterSrc, cfg);
-          } else {
+          if (action === "popup") {
+            showPopup(posterSrc, cfg, adVer);
+          } else if (action === "mini") {
+            try {
+              if (adVer) localStorage.setItem(SEEN_VERSION_KEY, adVer);
+            } catch (e) {}
             createMiniCard(posterSrc, cfg, false);
           }
         };
         preload.src = posterSrc;
       })
-      .catch(function () {});
+      .catch(function () {})
+      .finally(function () {
+        isFetching = false;
+      });
   }
 
-  setTimeout(initOnlineAd, 700);
+  function scheduleAdCheck(trigger, delayMs) {
+    if (adCheckTimer) clearTimeout(adCheckTimer);
+    adCheckTimer = setTimeout(function () {
+      checkOnlineAd(trigger);
+    }, delayMs);
+  }
+
+  scheduleAdCheck("init", 700);
+
+  window.addEventListener("online", function () {
+    scheduleAdCheck("online", 1500);
+  });
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") {
+      scheduleAdCheck("resume", 1500);
+    }
+  });
+
+  window.addEventListener("pageshow", function (e) {
+    if (e && e.persisted) {
+      scheduleAdCheck("resume", 1500);
+    }
+  });
 })();
 </script>
-<!-- ===== MCH ONLINE AD SYSTEM END ===== -->
-<!-- ===== FIX LEFTOVER OTA LOADER & LAYOUT ===== -->
-<style>
-  html, body {
-    display: block !important;
-    justify-content: normal !important;
-    align-items: normal !important;
-  }
-</style>
+
 <script>
+/* ===== 3. AUTO-UPDATE TOP-LEFT BRAND LOGO (OFFLINE CACHED) ===== */
+(function () {
+  var ICON_URL = "https://raw.githubusercontent.com/zin427812621-hub/MCH-Care-/main/icon.png";
+  var CACHE_KEY = "mch_brand_icon_b64";
+  var refreshedOnline = false;
+
+  function applyLogo(src) {
+    var box = document.querySelector(".brand-logo");
+    if (!box || !src) return;
+    var existing = box.querySelector("img.mch-custom-brand-img");
+    if (existing) {
+      if (existing.src !== src) existing.src = src;
+      return;
+    }
+    var img = document.createElement("img");
+    img.className = "mch-custom-brand-img";
+    img.alt = "MCH Care";
+    img.src = src;
+    box.innerHTML = "";
+    box.classList.add("has-custom-icon");
+    box.appendChild(img);
+  }
+
+  function loadCachedLogo() {
+    try {
+      var saved = localStorage.getItem(CACHE_KEY);
+      if (saved && saved.indexOf("data:image/") === 0) {
+        applyLogo(saved);
+      }
+    } catch (e) {}
+  }
+
+  function refreshLogoOnline() {
+    if (refreshedOnline) return;
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+    var testImg = new Image();
+    testImg.crossOrigin = "anonymous";
+    testImg.onload = function () {
+      refreshedOnline = true;
+      var finalSrc = testImg.src;
+      try {
+        var canvas = document.createElement("canvas");
+        canvas.width = 128;
+        canvas.height = 128;
+        var ctx = canvas.getContext("2d");
+        if (ctx) {
+          ctx.drawImage(testImg, 0, 0, 128, 128);
+          var dataUrl = canvas.toDataURL("image/png");
+          if (dataUrl && dataUrl.indexOf("data:image/") === 0) {
+            localStorage.setItem(CACHE_KEY, dataUrl);
+            finalSrc = dataUrl;
+          }
+        }
+      } catch (e) {}
+      applyLogo(finalSrc);
+    };
+    testImg.src = ICON_URL + "?t=" + Date.now();
+  }
+
+  function initBrandLogo() {
+    loadCachedLogo();
+    refreshLogoOnline();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initBrandLogo);
+  } else {
+    initBrandLogo();
+  }
+
+  window.addEventListener("online", function () {
+    setTimeout(refreshLogoOnline, 1500);
+  });
+})();
+</script>
+
+<script>
+/* ===== 4. FIX LEFTOVER OTA LOADER ===== */
 (function () {
   function removeOtaLoader() {
     var appShell = document.querySelector(".app-shell");
@@ -4295,7 +4472,7 @@
     for (var i = 0; i < kids.length; i++) {
       var el = kids[i];
       if (!el || el === appShell || el.tagName === "SCRIPT" || el.tagName === "STYLE") continue;
-      if (el.id === "mch-top-marquee" || el.id === "mch-ad-backdrop" || el.id === "mch-ad-mini" || el.id === "mchOtaBanner") continue;
+      if (el.id === "mch-ad-backdrop" || el.id === "mch-ad-mini" || el.id === "mchOtaBanner" || el.id === "mch-exit-toast" || el.id === "notiDrawer" || el.id === "modalBackdrop" || el.id === "toastWrap" || el.id === "pinOverlay") continue;
       if (el.classList && el.classList.contains("marquee-banner")) continue;
       if (el.querySelector && (el.querySelector(".app-shell") || el.querySelector("button, input, form"))) continue;
       var t = (el.textContent || "").trim();
@@ -4309,145 +4486,5 @@
   setTimeout(removeOtaLoader, 300);
 })();
 </script>
-  <!-- ===== SMART ANDROID BACK BUTTON HANDLER ===== -->
-<style>
-  #mch-exit-toast {
-    position: fixed;
-    left: 50%;
-    bottom: 84px;
-    transform: translateX(-50%) translateY(16px);
-    background: rgba(15, 23, 42, 0.92);
-    color: #ffffff;
-    padding: 10px 18px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 600;
-    white-space: nowrap;
-    z-index: 99999;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease, transform 0.2s ease;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-  }
-  #mch-exit-toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-</style>
-<script>
-(function () {
-  var armed = false;
-  var exitTimer = null;
-
-  function armGuard() {
-    if (armed) return;
-    try {
-      if (!history.state || !history.state.mchGuard) {
-        history.pushState({ mchGuard: true }, "");
-      }
-      armed = true;
-    } catch (e) {}
-  }
-
-  function getToast() {
-    var el = document.getElementById("mch-exit-toast");
-    if (!el) {
-      el = document.createElement("div");
-      el.id = "mch-exit-toast";
-      el.textContent = "အက်ပ်မှထွက်ရန် Back ကို နောက်တစ်ခေါက် ထပ်နှိပ်ပါ";
-      document.body.appendChild(el);
-    }
-    return el;
-  }
-
-  function showExitToast() {
-    var toast = getToast();
-    toast.classList.add("show");
-    if (exitTimer) clearTimeout(exitTimer);
-    exitTimer = setTimeout(function () {
-      toast.classList.remove("show");
-      exitTimer = null;
-      armGuard();
-    }, 2200);
-  }
-
-  function hideExitToast() {
-    if (exitTimer) {
-      clearTimeout(exitTimer);
-      exitTimer = null;
-    }
-    var toast = document.getElementById("mch-exit-toast");
-    if (toast) toast.classList.remove("show");
-  }
-
-  function closeOpenModal() {
-    var adPopup = document.getElementById("mch-ad-backdrop");
-    if (adPopup && adPopup.classList.contains("show")) {
-      var adClose = adPopup.querySelector("button");
-      if (adClose) adClose.click();
-      else adPopup.click();
-      return true;
-    }
-    var modals = document.querySelectorAll(".modal.open, .modal.show, .modal.active, .modal-backdrop.show, .modal-overlay.show, .modal-overlay.active, .sheet.open, .drawer.open");
-    for (var i = 0; i < modals.length; i++) {
-      var m = modals[i];
-      if (m.offsetParent !== null || getComputedStyle(m).display !== "none") {
-        var btn = m.querySelector(".close-btn, .modal-close, [data-close], button[aria-label='Close']");
-        if (btn) btn.click();
-        else {
-          m.classList.remove("open", "show", "active");
-          m.style.display = "none";
-        }
-        return true;
-      }
-    }
-    return false;
-  }
-
-  function goHomeIfNotHome() {
-    var navBtns = document.querySelectorAll("nav button, .bottom-nav button, .nav-btn, .tab-btn, [data-tab]");
-    var homeBtn = null;
-    for (var i = 0; i < navBtns.length; i++) {
-      var txt = (navBtns[i].textContent || "").trim();
-      if (txt.indexOf("ပင်မ") !== -1) {
-        homeBtn = navBtns[i];
-        break;
-      }
-    }
-    if (!homeBtn && navBtns.length > 0) homeBtn = navBtns[0];
-    if (homeBtn && !homeBtn.classList.contains("active")) {
-      homeBtn.click();
-      return true;
-    }
-    return false;
-  }
-
-  window.addEventListener("popstate", function () {
-    armed = false;
-
-    if (closeOpenModal()) {
-      armGuard();
-      return;
-    }
-    if (goHomeIfNotHome()) {
-      armGuard();
-      return;
-    }
-    showExitToast();
-  });
-
-  document.addEventListener("click", function () {
-    if (exitTimer) {
-      hideExitToast();
-      armGuard();
-    }
-  }, true);
-
-  armGuard();
-})();
-</script>
-<!-- ===== SMART ANDROID BACK BUTTON HANDLER END ===== -->
-  
 </body>
 </html>
-
